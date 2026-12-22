@@ -10,7 +10,9 @@ whitespace from filenames.
 - Scan only top-level regular files
 - Skip subfolders and symbolic links
 - Never modify files during preview
-
+- Detect filename collisions after whitespace cleanup
+- Preview collision warnings without modifying files
+  
 ## Requirements
 
 - Python 3.9 or newer
@@ -80,6 +82,43 @@ read file contents, or upload data.
 For safety, use a dedicated test folder
 containing only fictional sample files.
 
+## Filename Collision Detection (v0.3.0)
+
+CleanFileKit can detect filename collisions
+before any actual renaming takes place.
+
+Run the demonstration:
+
+```bash
+python collision_detector.py
+```
+
+Example:
+
+```text
+WARNING: Filename collisions detected!
+----------------------------------------
+Target filename: hello world.txt
+  - hello   world.txt
+  - hello world.txt
+
+Target filename: report final.pdf
+  - report   final.pdf
+  - report final.pdf
+
+Preview only. No files were modified.
+```
+
+The detector works with filename strings only.
+It does not scan folders or rename files.
+
+Current limitations:
+- Exact string comparison only.
+- Case-insensitive filesystem rules are not yet supported.
+- Unicode normalization is not yet supported.
+- Folder preview and collision detection are
+  currently separate utilities.
+
 ## Run Tests
 
 ```bash
@@ -102,7 +141,7 @@ upload data, or connect to external services.
 - [x] GitHub Actions
 - [x] Local folder preview
 - [ ] Safe batch rename with confirmation
-- [ ] Filename collision detection
+- [x] Filename collision detection
 
 ## Contributing
 
