@@ -6,12 +6,10 @@ whitespace from filenames.
 
 ## Features
 
-- Remove leading and trailing whitespace
-- Replace repeated whitespace with a single space
-- Preview filename changes
-- No third-party dependencies
-- No network access
-- No real files are modified
+- Preview filename cleanup in a local folder
+- Scan only top-level regular files
+- Skip subfolders and symbolic links
+- Never modify files during preview
 
 ## Requirements
 
@@ -48,6 +46,40 @@ my document.pdf
 photo 001.jpg
 ```
 
+## Folder Preview (v0.2.0)
+
+Preview filename changes in a local folder.
+
+Run:
+
+```bash
+python folder_preview.py "./sample_folder"
+```
+
+Replace `./sample_folder` with a folder you
+created for testing.
+
+Example output:
+
+```text
+CleanFileKit - Folder Preview
+----------------------------------------
+Before: hello   world.txt
+After:  hello world.txt
+
+Total: 1 filename(s)
+Preview only. No files were modified.
+```
+
+The tool only scans regular files in the
+specified folder's top level.
+
+It does not scan subfolders, rename files,
+read file contents, or upload data.
+
+For safety, use a dedicated test folder
+containing only fictional sample files.
+
 ## Run Tests
 
 ```bash
@@ -68,7 +100,7 @@ upload data, or connect to external services.
 - [x] Preview mode
 - [x] Unit tests
 - [x] GitHub Actions
-- [ ] Local folder preview
+- [x] Local folder preview
 - [ ] Safe batch rename with confirmation
 - [ ] Filename collision detection
 
