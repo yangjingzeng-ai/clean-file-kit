@@ -12,7 +12,10 @@ whitespace from filenames.
 - Never modify files during preview
 - Detect filename collisions after whitespace cleanup
 - Preview collision warnings without modifying files
-  
+- Integrated folder preview and filename collision detection
+- Display collision warnings before any renaming
+- Analyze top-level regular files without modifying them
+
 ## Requirements
 
 - Python 3.9 or newer
@@ -118,6 +121,50 @@ Current limitations:
 - Unicode normalization is not yet supported.
 - Folder preview and collision detection are
   currently separate utilities.
+
+## Integrated Folder Analysis (v0.4.0)
+
+CleanFileKit now combines folder preview and
+filename collision detection.
+
+### Features
+
+- Preview cleaned filenames in a local folder.
+- Detect collisions after whitespace cleanup.
+- Show warnings for conflicting target names.
+- Skip subfolders and symbolic links.
+- Keep original files unchanged.
+
+### Usage
+
+Run the integrated preview:
+
+```bash
+python folder_preview.py "./sample_folder"
+```
+
+Replace `./sample_folder` with a dedicated
+test folder containing fictional sample files.
+
+### Testing
+
+- 22 automated unit tests passed.
+- GitHub Actions continuous integration enabled.
+- Tests use temporary directories and fictional data.
+
+### Safety
+
+- Preview only; no files are renamed or deleted.
+- File contents are not read during analysis.
+- No data is uploaded.
+- No network connection is required.
+
+### Limitations
+
+- Collision detection uses exact string comparison.
+- Case-insensitive filesystem rules are not yet supported.
+- Unicode normalization is not yet supported.
+- No actual batch renaming is performed.
 
 ## Run Tests
 
